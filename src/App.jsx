@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, useSpring, useMotionValue, useAnimationFrame } from "motion/react";
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useAnimationFrame, useInView } from "motion/react";
 import { useRef, useEffect, useState } from "react";
 
 // Professional Animation Variants
@@ -91,8 +91,30 @@ function Particle({ p, mouseX, mouseY }) {
 }
 
 function App() {
+  const homeRef = useRef(null);
+  const soulRef = useRef(null);
   const orbitContainerRef = useRef(null);
+  const footerRef = useRef(null);
+
+  const isHomeInView = useInView(homeRef, { amount: 0.3 });
+  const isSoulInView = useInView(soulRef, { amount: 0.3 });
+  const isArchiveInView = useInView(orbitContainerRef, { amount: 0.3 });
+  const isFooterInView = useInView(footerRef, { amount: 0.3 });
+
+  const [activeSection, setActiveSection] = useState("home");
   const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isHomeInView) setActiveSection("home");
+  }, [isHomeInView]);
+
+  useEffect(() => {
+    if (isSoulInView) setActiveSection("soul");
+  }, [isSoulInView]);
+
+  useEffect(() => {
+    if (isArchiveInView) setActiveSection("archive");
+  }, [isArchiveInView]);
   const autoRotation = useMotionValue(0);
 
   // Mouse Tracking for Soul Spotlight
@@ -178,7 +200,7 @@ function App() {
       <div className="soul-spotlight" />
 
       {/* HERO SECTION */}
-      <section id="home" className="relative h-screen w-full overflow-hidden bg-black snap-start">
+      <section id="home" ref={homeRef} className="relative h-screen w-full overflow-hidden bg-black snap-start">
         <SoulParticles />
         <motion.div
           initial={{ opacity: 0, scale: 1.2 }}
@@ -258,20 +280,27 @@ function App() {
 
         <motion.nav
           initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 1 }}
+          animate={{ 
+            opacity: isFooterInView ? 0 : 1, 
+            y: isFooterInView ? 100 : 0 
+          }}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
           className="fixed bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 md:absolute md:right-16 md:left-auto md:translate-x-0 z-50 w-[85%] md:w-auto font-space"
         >
           <div className="flex bg-neutral-950/60 backdrop-blur-2xl border border-white/10 rounded-full p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden">
             {navItems.map((item) => (
-              <NavItem key={item.label} item={item} />
+              <NavItem 
+                key={item.label} 
+                item={item} 
+                isActive={activeSection === item.href.slice(1)} 
+              />
             ))}
           </div>
         </motion.nav>
       </section>
 
       {/* SOUL SECTION */}
-      <section id="soul" className="relative h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex items-center justify-center max-w-full snap-start">
+      <section id="soul" ref={soulRef} className="relative h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex flex-col items-center justify-start md:justify-center max-w-full snap-start pt-16 md:pt-0">
         <div className="relative z-10 w-full flex flex-col md:grid md:grid-cols-[0.8fr_1.2fr] gap-12 md:gap-10 items-center">
           <motion.div
             variants={staggerContainer}
@@ -366,7 +395,7 @@ function App() {
       </section>
 
       {/* REFINED FOOTER */}
-      <footer className="bg-black text-white pt-16 md:pt-24 pb-8 md:pb-12 border-t border-white/5 overflow-hidden snap-start">
+      <footer ref={footerRef} className="bg-black text-white pt-16 md:pt-24 pb-8 md:pb-12 border-t border-white/5 overflow-hidden snap-start">
         <div className={`${horizontalPadding} w-full`}>
           <div className="grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-end">
             <motion.div
@@ -469,17 +498,17 @@ function OrbitItem({ item, index, total, spread, globalRotation, setIsPaused }) 
   );
 }
 
-function NavItem({ item }) {
+function NavItem({ item, isActive }) {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
     <a
       href={item.href}
-      className={`relative px-5 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-bold tracking-[0.2em] transition-colors duration-300 z-10 text-center flex-1 whitespace-nowrap uppercase ${isHovered ? 'text-black' : 'text-white/50'}`}
+      className={`relative px-5 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-bold tracking-[0.2em] transition-colors duration-300 z-10 text-center flex-1 whitespace-nowrap uppercase ${isHovered || isActive ? 'text-black' : 'text-white/50'}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {isHovered && (
+      {(isHovered || isActive) && (
         <motion.div
           layoutId="nav-pill"
           className="absolute inset-0 bg-white rounded-full -z-10"
