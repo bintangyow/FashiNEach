@@ -312,7 +312,7 @@ function App() {
       </section>
 
       {/* SOUL SECTION */}
-      <section id="soul" ref={soulRef} className="relative h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex flex-col items-center justify-start md:justify-center max-w-full snap-start pt-16 md:pt-0">
+      <section id="soul" ref={soulRef} className="relative min-h-[85vh] md:h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex flex-col items-center justify-start md:justify-center max-w-full snap-start pt-16 md:pt-0 pb-12 md:pb-0">
         <div className="relative z-10 w-full flex flex-col md:grid md:grid-cols-[0.8fr_1.2fr] gap-12 md:gap-10 items-center">
           <motion.div
             variants={staggerContainer}
@@ -407,7 +407,7 @@ function App() {
       </section>
 
       {/* REFINED FOOTER */}
-      <footer ref={footerRef} className="bg-black text-white pt-16 md:pt-24 pb-8 md:pb-12 border-t border-white/5 overflow-hidden snap-start">
+      <footer ref={footerRef} className="bg-black text-white pt-16 md:pt-24 pb-8 md:pb-12 border-t border-white/5 overflow-hidden snap-end md:snap-start">
         <div className={`${horizontalPadding} w-full`}>
           <div className="grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-end">
             <motion.div
