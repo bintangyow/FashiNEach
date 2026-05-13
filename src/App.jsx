@@ -3,22 +3,28 @@ import { useRef, useEffect, useState } from "react";
 
 // Professional Animation Variants
 const fadeInUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
+  initial: { opacity: 0, y: 40, filter: "blur(10px)", scale: 0.98 },
+  whileInView: { opacity: 1, y: 0, filter: "blur(0px)", scale: 1 },
   viewport: { once: true, margin: "-100px" },
-  transition: { duration: 0.8, ease: [0.215, 0.61, 0.355, 1] }
+  transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] }
 };
 
 const staggerContainer = {
   initial: {},
-  whileInView: { transition: { staggerChildren: 0.1 } }
+  whileInView: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } }
 };
 
 const scaleIn = {
-  initial: { opacity: 0, scale: 0.9 },
-  whileInView: { opacity: 1, scale: 1 },
+  initial: { opacity: 0, scale: 0.95, filter: "blur(10px)" },
+  whileInView: { opacity: 1, scale: 1, filter: "blur(0px)" },
   viewport: { once: true },
-  transition: { duration: 1, ease: [0.215, 0.61, 0.355, 1] }
+  transition: { duration: 1.4, ease: [0.16, 1, 0.3, 1] }
+};
+
+const letterReveal = {
+  initial: { opacity: 0, letterSpacing: "-0.05em", filter: "blur(10px)" },
+  whileInView: { opacity: 1, letterSpacing: "normal", filter: "blur(0px)" },
+  transition: { duration: 1.5, ease: [0.16, 1, 0.3, 1] }
 };
 
 function SoulParticles() {
