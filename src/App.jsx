@@ -314,9 +314,8 @@ function App() {
         </div>
       </section>
 
-      <section id="archive" ref={orbitContainerRef} className="relative h-screen bg-black text-white overflow-hidden border-t border-white/5 flex items-center max-w-full snap-start">
-        <div className={`w-full flex items-center ${horizontalPadding}`}>
-          <div className="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-12 md:gap-4">
+      <section id="archive" ref={orbitContainerRef} className="relative h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex items-center justify-center max-w-full snap-start pb-24 md:pb-0">
+        <div className="relative z-10 w-full flex flex-col md:grid md:grid-cols-12 items-center gap-12 md:gap-4">
 
             <div className="w-full md:col-span-7 relative flex items-center justify-center md:justify-start md:pl-20">
               <motion.div
@@ -364,7 +363,6 @@ function App() {
               </motion.button>
             </motion.div>
           </div>
-        </div>
       </section>
 
       {/* REFINED FOOTER */}
