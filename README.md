@@ -74,11 +74,6 @@ Kamu bisa mengubah detail produk dan narasi di dalam file utama:
 
 ---
 
-## ⛩️ Join the Society
-Jika ada kendala dalam instalasi atau ingin berkolaborasi, silakan hubungi tim pengembang.
-
-<div align="center">
-
 *Release The Soul. Bleach The System.*
 
 </div>
