@@ -67,7 +67,7 @@ function Particle({ p, mouseX, mouseY }) {
       const dx = mx - px;
       const dy = my - py;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      
+
       if (dist < 200) {
         const force = (200 - dist) / 200;
         x.set(p.x - (dx / window.innerWidth) * 50 * force + "%");
@@ -94,6 +94,16 @@ function App() {
   const orbitContainerRef = useRef(null);
   const [isPaused, setIsPaused] = useState(false);
   const autoRotation = useMotionValue(0);
+
+  // Mouse Tracking for Soul Spotlight
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      document.body.style.setProperty('--mouse-x', `${e.clientX}px`);
+      document.body.style.setProperty('--mouse-y', `${e.clientY}px`);
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
 
   const { scrollYProgress: orbitScroll } = useScroll({
     target: orbitContainerRef,
@@ -126,35 +136,35 @@ function App() {
   ];
 
   const socialLinks = [
-    { 
-      name: "Instagram", 
+    {
+      name: "Instagram",
       icon: (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
         </svg>
       )
     },
-    { 
-      name: "X", 
+    {
+      name: "X",
       icon: (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
       )
     },
-    { 
-      name: "TikTok", 
+    {
+      name: "TikTok",
       icon: (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/>
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z" />
         </svg>
       )
     },
-    { 
-      name: "Discord", 
+    {
+      name: "Discord",
       icon: (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037 19.736 19.736 0 0 0-4.885 1.515.069.069 0 0 0-.032.027C.533 9.048-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037 19.736 19.736 0 0 0-4.885 1.515.069.069 0 0 0-.032.027C.533 9.048-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
         </svg>
       )
     }
@@ -164,22 +174,39 @@ function App() {
 
   return (
     <div className="relative h-screen w-full overflow-x-hidden overflow-y-auto bg-black text-white selection:bg-white selection:text-black font-inter max-w-[100vw] overscroll-none snap-y snap-proximity scroll-smooth">
-      
+      <div className="bg-noise" />
+      <div className="soul-spotlight" />
+
       {/* HERO SECTION */}
       <section id="home" className="relative h-screen w-full overflow-hidden bg-black snap-start">
         <SoulParticles />
-        <div className="absolute inset-0 z-0">
-          <video autoPlay loop muted playsInline className="h-full w-full object-cover opacity-60">
+        <motion.div
+          initial={{ opacity: 0, scale: 1.2 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-0 z-0 overflow-hidden"
+          style={{ transform: 'translate3d(0,0,0)' }}
+        >
+          <video
+            muted
+            autoPlay
+            loop
+            playsInline
+            preload="auto"
+            poster="/hero-poster.jpg"
+            className="h-full w-full object-cover opacity-60"
+            style={{ willChange: 'transform', filter: 'brightness(0.9)' }}
+          >
             <source src="/ichigo.mp4" type="video/mp4" />
           </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black" />
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black" />
+        </motion.div>
 
         <div className={`relative z-30 pt-6 md:pt-8 ${horizontalPadding}`}>
-          <motion.h1 
-            initial={{ opacity: 0, x: -30 }} 
-            animate={{ opacity: 1, x: 0 }} 
-            transition={{ duration: 1, ease: "easeOut" }}
+          <motion.h1
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="font-bodoni text-2xl md:text-5xl font-black tracking-tight text-white uppercase italic"
           >
             FashiNEach
@@ -187,24 +214,41 @@ function App() {
         </div>
 
         <div className={`relative z-10 h-full flex flex-col justify-center items-start ${horizontalPadding} max-w-5xl mt-[-40px]`}>
-          <motion.div 
-            variants={staggerContainer}
+          <motion.div
             initial="initial"
-            whileInView="whileInView"
-            viewport={{ once: true }}
-            className="space-y-4"
+            animate="animate"
+            variants={{
+              initial: { opacity: 0 },
+              animate: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.4 } }
+            }}
+            className="space-y-6"
           >
-            <motion.p variants={fadeInUp} className="font-space text-[10px] md:text-xs font-bold tracking-[0.6em] text-white/30 uppercase italic">Spirit Dust Repository_</motion.p>
-            <motion.h2 variants={fadeInUp} className="font-tenor text-4xl md:text-6xl font-normal tracking-tight text-white leading-[1.1] uppercase">
+            <motion.p
+              variants={{
+                initial: { opacity: 0, y: 20 },
+                animate: { opacity: 1, y: 0 }
+              }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              className="font-space text-[10px] md:text-xs font-bold tracking-[0.6em] text-white/30 uppercase italic"
+            >
+              Spirit Dust Repository_
+            </motion.p>
+            <motion.h2
+              variants={{
+                initial: { opacity: 0, y: 30 },
+                animate: { opacity: 1, y: 0 }
+              }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className="font-tenor text-4xl md:text-6xl font-normal tracking-tight text-white leading-[1.1] uppercase"
+            >
               Where Fashion <br /> meets Soul
             </motion.h2>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 1, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mt-10 md:mt-12"
           >
             <a href="#archive" className="font-space px-10 py-4 md:py-5 bg-white text-black text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-transparent hover:text-white border-2 border-white transition-all duration-300 text-center">Explore Collection</a>
@@ -212,13 +256,13 @@ function App() {
           </motion.div>
         </div>
 
-        <motion.nav 
-          initial={{ opacity: 0, y: 50 }} 
-          animate={{ opacity: 1, y: 0 }} 
+        <motion.nav
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 1 }}
           className="fixed bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 md:absolute md:right-16 md:left-auto md:translate-x-0 z-50 w-[85%] md:w-auto font-space"
         >
-          <div className="flex items-center gap-1 p-1 bg-white/5 backdrop-blur-3xl border border-white/10 rounded-full shadow-2xl relative">
+          <div className="flex bg-neutral-950/60 backdrop-blur-2xl border border-white/10 rounded-full p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden">
             {navItems.map((item) => (
               <NavItem key={item.label} item={item} />
             ))}
@@ -229,7 +273,7 @@ function App() {
       {/* SOUL SECTION */}
       <section id="soul" className="relative h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex items-center justify-center max-w-full snap-start">
         <div className="relative z-10 w-full flex flex-col md:grid md:grid-cols-[0.8fr_1.2fr] gap-12 md:gap-10 items-center">
-          <motion.div 
+          <motion.div
             variants={staggerContainer}
             initial="initial"
             whileInView="whileInView"
@@ -243,7 +287,7 @@ function App() {
               </p>
             </motion.div>
           </motion.div>
-          <motion.div 
+          <motion.div
             variants={staggerContainer}
             initial="initial"
             whileInView="whileInView"
@@ -252,8 +296,8 @@ function App() {
           >
             <div className="w-full md:w-[110%] grid grid-cols-2 gap-2 md:gap-4 aspect-video bg-white/5 p-2 md:p-4 border border-white/10 shadow-2xl backdrop-blur-md rounded-sm">
               {[1, 2, 3, 4].map((num) => (
-                <motion.div 
-                  key={num} 
+                <motion.div
+                  key={num}
                   variants={scaleIn}
                   className="relative group overflow-hidden border border-white/5 bg-neutral-900 aspect-video"
                 >
@@ -270,39 +314,38 @@ function App() {
         </div>
       </section>
 
-      {/* ARCHIVE SECTION */}
       <section id="archive" ref={orbitContainerRef} className="relative h-screen bg-black text-white overflow-hidden border-t border-white/5 flex items-center max-w-full snap-start">
         <div className={`w-full flex items-center ${horizontalPadding}`}>
-          <div className="w-full flex flex-col md:grid md:grid-cols-12 items-center gap-12 md:gap-4">
-            
-            <div className="w-full md:col-span-7 relative flex items-center justify-center md:justify-start md:pl-20 min-h-[300px] md:min-h-auto">
-              <motion.div 
-                style={{ scale: radiusScale, rotate: autoRotation }} 
-                className="relative w-[280px] md:w-[650px] h-[280px] md:h-[650px] flex items-center justify-center"
+          <div className="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-12 md:gap-4">
+
+            <div className="w-full md:col-span-7 relative flex items-center justify-center md:justify-start md:pl-20">
+              <motion.div
+                style={{ scale: radiusScale, rotate: autoRotation }}
+                className="relative w-[300px] md:w-[650px] h-[300px] md:h-[650px] flex items-center justify-center"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 1.5 }}
               >
                 {collection.map((item, i) => (
-                  <OrbitItem 
-                    key={item.id} 
-                    item={item} 
-                    index={i} 
-                    total={collection.length} 
-                    spread={spread} 
-                    globalRotation={autoRotation} 
+                  <OrbitItem
+                    key={item.id}
+                    item={item}
+                    index={i}
+                    total={collection.length}
+                    spread={spread}
+                    globalRotation={autoRotation}
                     setIsPaused={setIsPaused}
                   />
                 ))}
               </motion.div>
             </div>
 
-            <motion.div 
+            <motion.div
               variants={staggerContainer}
               initial="initial"
               whileInView="whileInView"
               viewport={{ once: true }}
-              className="w-full md:col-span-5 flex flex-col items-center md:items-end text-center md:text-right space-y-6 md:space-y-6 pb-28 md:pb-0"
+              className="w-full md:col-span-5 flex flex-col items-center md:items-end text-center md:text-right space-y-6 md:space-y-6"
             >
               <div className="space-y-2">
                 <motion.p variants={fadeInUp} className="font-space text-[8px] md:text-[10px] font-bold tracking-[0.5em] text-white/30 uppercase italic">Collection_2026</motion.p>
@@ -311,7 +354,7 @@ function App() {
               <motion.p variants={fadeInUp} className="font-inter text-[10px] md:text-sm font-medium tracking-tight text-white/50 max-w-[260px] md:max-w-[300px] leading-relaxed">
                 A curated selection of spirit-infused artifacts. Exploring the boundary between digital precision and raw aesthetic.
               </motion.p>
-              <motion.button 
+              <motion.button
                 variants={fadeInUp}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -328,7 +371,7 @@ function App() {
       <footer className="bg-black text-white pt-24 pb-12 border-t border-white/5 overflow-hidden snap-start">
         <div className={`${horizontalPadding} w-full`}>
           <div className="grid md:grid-cols-[1fr_auto] gap-12 items-end">
-            <motion.div 
+            <motion.div
               variants={staggerContainer}
               initial="initial"
               whileInView="whileInView"
@@ -339,11 +382,11 @@ function App() {
                 <motion.p variants={fadeInUp} className="font-space text-[10px] font-bold tracking-[0.8em] text-white/20 uppercase">Stay Synchronized</motion.p>
                 <motion.h2 variants={fadeInUp} className="font-tenor text-4xl md:text-7xl font-normal tracking-tight uppercase leading-tight text-white">Soul Society <br /> is calling</motion.h2>
               </div>
-              
+
               <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center md:justify-start gap-6 md:gap-10">
                 <span className="font-space text-[9px] font-bold tracking-[0.2em] uppercase text-white/30 italic whitespace-nowrap">Join the society_</span>
-                <motion.div 
-                  animate={{ x: [0, 5, 0] }} 
+                <motion.div
+                  animate={{ x: [0, 5, 0] }}
                   transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
                   className="flex items-center"
                 >
@@ -362,7 +405,7 @@ function App() {
               </motion.div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 1 }}
@@ -390,9 +433,9 @@ function App() {
 
 function OrbitItem({ item, index, total, spread, globalRotation, setIsPaused }) {
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-  const radius = isMobile ? 100 : 230;
-  
-  const path = `M ${radius+100}, ${radius+100} m -${radius}, 0 a ${radius},${radius} 0 1,0 ${radius*2},0 a ${radius},${radius} 0 1,0 -${radius*2},0`;
+  const radius = isMobile ? 85 : 230;
+
+  const path = `M ${radius + 100}, ${radius + 100} m -${radius}, 0 a ${radius},${radius} 0 1,0 ${radius * 2},0 a ${radius},${radius} 0 1,0 -${radius * 2},0`;
   const basePosition = (index / total) * 100;
   const distance = useTransform(spread, (s) => `${basePosition * s}%`);
 
@@ -408,11 +451,11 @@ function OrbitItem({ item, index, total, spread, globalRotation, setIsPaused }) 
         offsetDistance: distance,
       }}
       className="group pointer-events-auto"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseEnter={() => !isMobile && setIsPaused(true)}
+      onMouseLeave={() => !isMobile && setIsPaused(false)}
     >
-      <motion.div 
-        whileHover={{ scale: 1.1, zIndex: 50 }} 
+      <motion.div
+        whileHover={{ scale: 1.1, zIndex: 50 }}
         className="relative h-full w-full bg-white border border-white/10 p-2 md:p-3 transition-all duration-500 hover:shadow-[0_0_50px_rgba(255,255,255,0.2)]"
       >
         <div className="relative w-full h-[70%] overflow-hidden bg-neutral-50">
@@ -430,19 +473,18 @@ function OrbitItem({ item, index, total, spread, globalRotation, setIsPaused }) 
 
 function NavItem({ item }) {
   const [isHovered, setIsHovered] = useState(false);
-  
+
   return (
-    <a 
+    <a
       href={item.href}
-      className="relative px-5 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-bold tracking-[0.2em] transition-colors duration-300 z-10 text-center flex-1 whitespace-nowrap uppercase"
+      className={`relative px-5 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-bold tracking-[0.2em] transition-colors duration-300 z-10 text-center flex-1 whitespace-nowrap uppercase ${isHovered ? 'text-black' : 'text-white/50'}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      style={{ color: isHovered ? "white" : "rgba(255,255,255,0.4)" }}
     >
       {isHovered && (
         <motion.div
           layoutId="nav-pill"
-          className="absolute inset-0 bg-white/10 rounded-full -z-10"
+          className="absolute inset-0 bg-white rounded-full -z-10"
           initial={false}
           transition={{ type: "spring", stiffness: 400, damping: 30 }}
         />

@@ -30,6 +30,19 @@
 
 ---
 
+## 🎨 Kredit & Aset
+
+Project ini menggunakan berbagai aset visual sebagai bentuk apresiasi terhadap karya aslinya:
+- **Inspirasi Gaya**: Karakter dan kostum dari anime **Bleach** (Karya Tite Kubo / Studio Pierrot).
+- **Video Background**: Potongan *cinematic* Ichigo Kurosaki dari seri Bleach.
+- **GIF Soul**: Koleksi momen ikonik Bleach yang digunakan untuk memperkuat atmosfer *spirit-dust*.
+- **Tipografi**: 
+  - *Bodoni Moda*: Digunakan untuk logo dan penekanan artistik.
+  - *Tenor Sans*: Digunakan untuk judul editorial.
+  - *Space Grotesk & Inter*: Digunakan untuk elemen teknis dan teks tubuh.
+
+---
+
 ## 🚀 Panduan Penggunaan
 
 Ikuti langkah-langkah di bawah ini untuk menjalankan proyek secara lokal:
