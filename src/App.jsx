@@ -102,6 +102,7 @@ function App() {
   const isFooterInView = useInView(footerRef, { amount: 0.3 });
 
   const [activeSection, setActiveSection] = useState("home");
+  const [hoveredSection, setHoveredSection] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
@@ -293,6 +294,9 @@ function App() {
                 key={item.label} 
                 item={item} 
                 isActive={activeSection === item.href.slice(1)} 
+                isHoveredByParent={hoveredSection === item.label}
+                setHoveredSection={setHoveredSection}
+                hasAnyHover={hoveredSection !== null}
               />
             ))}
           </div>
@@ -498,17 +502,18 @@ function OrbitItem({ item, index, total, spread, globalRotation, setIsPaused }) 
   );
 }
 
-function NavItem({ item, isActive }) {
-  const [isHovered, setIsHovered] = useState(false);
+function NavItem({ item, isActive, isHoveredByParent, setHoveredSection, hasAnyHover }) {
+  // Only show pill if this item is hovered, OR if no item is hovered and this is the active section
+  const shouldShowPill = isHoveredByParent || (!hasAnyHover && isActive);
 
   return (
     <a
       href={item.href}
-      className={`relative px-5 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-bold tracking-[0.2em] transition-colors duration-300 z-10 text-center flex-1 whitespace-nowrap uppercase ${isHovered || isActive ? 'text-black' : 'text-white/50'}`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      className={`relative px-5 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-bold tracking-[0.2em] transition-colors duration-300 z-10 text-center flex-1 whitespace-nowrap uppercase ${shouldShowPill ? 'text-black' : 'text-white/50'}`}
+      onMouseEnter={() => setHoveredSection(item.label)}
+      onMouseLeave={() => setHoveredSection(null)}
     >
-      {(isHovered || isActive) && (
+      {shouldShowPill && (
         <motion.div
           layoutId="nav-pill"
           className="absolute inset-0 bg-white rounded-full -z-10"
