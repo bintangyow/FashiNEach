@@ -315,60 +315,60 @@ function App() {
       </section>
 
       <section id="archive" ref={orbitContainerRef} className="relative h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex items-center justify-center max-w-full snap-start pb-24 md:pb-0">
-        <div className="relative z-10 w-full flex flex-col md:grid md:grid-cols-12 items-center gap-12 md:gap-4">
+        <div className="relative z-10 w-full flex flex-col md:grid md:grid-cols-12 items-center gap-4 md:gap-4">
 
-            <div className="w-full md:col-span-7 relative flex items-center justify-center md:justify-start md:pl-20">
-              <motion.div
-                style={{ scale: radiusScale, rotate: autoRotation }}
-                className="relative w-[300px] md:w-[650px] h-[300px] md:h-[650px] flex items-center justify-center"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 1.5 }}
-              >
-                {collection.map((item, i) => (
-                  <OrbitItem
-                    key={item.id}
-                    item={item}
-                    index={i}
-                    total={collection.length}
-                    spread={spread}
-                    globalRotation={autoRotation}
-                    setIsPaused={setIsPaused}
-                  />
-                ))}
-              </motion.div>
-            </div>
-
+          <div className="w-full md:col-span-7 relative flex items-center justify-center md:justify-start md:pl-20">
             <motion.div
-              variants={staggerContainer}
-              initial="initial"
-              whileInView="whileInView"
-              viewport={{ once: true }}
-              className="w-full md:col-span-5 flex flex-col items-center md:items-end text-center md:text-right space-y-6 md:space-y-6"
+              style={{ scale: radiusScale, rotate: autoRotation }}
+              className="relative w-[300px] md:w-[650px] h-[300px] md:h-[650px] flex items-center justify-center"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 1.5 }}
             >
-              <div className="space-y-2">
-                <motion.p variants={fadeInUp} className="font-space text-[8px] md:text-[10px] font-bold tracking-[0.5em] text-white/30 uppercase italic">Collection_2026</motion.p>
-                <motion.h2 variants={fadeInUp} className="font-tenor text-3xl md:text-6xl font-normal tracking-tight uppercase leading-none text-white">Our Archive</motion.h2>
-              </div>
-              <motion.p variants={fadeInUp} className="font-inter text-[10px] md:text-sm font-medium tracking-tight text-white/50 max-w-[260px] md:max-w-[300px] leading-relaxed">
-                A curated selection of spirit-infused artifacts. Exploring the boundary between digital precision and raw aesthetic.
-              </motion.p>
-              <motion.button
-                variants={fadeInUp}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-full md:w-auto font-space px-12 py-5 bg-white text-black text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-neutral-200 transition-all border border-white"
-              >
-                View All Collection
-              </motion.button>
+              {collection.map((item, i) => (
+                <OrbitItem
+                  key={item.id}
+                  item={item}
+                  index={i}
+                  total={collection.length}
+                  spread={spread}
+                  globalRotation={autoRotation}
+                  setIsPaused={setIsPaused}
+                />
+              ))}
             </motion.div>
           </div>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="initial"
+            whileInView="whileInView"
+            viewport={{ once: true }}
+            className="w-full md:col-span-5 flex flex-col items-center md:items-end text-center md:text-right space-y-6 md:space-y-6 mt-[-20px] md:mt-0"
+          >
+            <div className="space-y-2">
+              <motion.p variants={fadeInUp} className="font-space text-[8px] md:text-[10px] font-bold tracking-[0.5em] text-white/30 uppercase italic">Collection_2026</motion.p>
+              <motion.h2 variants={fadeInUp} className="font-tenor text-3xl md:text-6xl font-normal tracking-tight uppercase leading-none text-white">Our Archive</motion.h2>
+            </div>
+            <motion.p variants={fadeInUp} className="font-inter text-[10px] md:text-sm font-medium tracking-tight text-white/50 max-w-[260px] md:max-w-[300px] leading-relaxed">
+              A curated selection of spirit-infused artifacts. Exploring the boundary between digital precision and raw aesthetic.
+            </motion.p>
+            <motion.button
+              variants={fadeInUp}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="w-full md:w-auto font-space px-12 py-5 bg-white text-black text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-neutral-200 transition-all border border-white"
+            >
+              View All Collection
+            </motion.button>
+          </motion.div>
+        </div>
       </section>
 
       {/* REFINED FOOTER */}
-      <footer className="bg-black text-white pt-24 pb-12 border-t border-white/5 overflow-hidden snap-start">
+      <footer className="bg-black text-white pt-16 md:pt-24 pb-8 md:pb-12 border-t border-white/5 overflow-hidden snap-start">
         <div className={`${horizontalPadding} w-full`}>
-          <div className="grid md:grid-cols-[1fr_auto] gap-12 items-end">
+          <div className="grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-end">
             <motion.div
               variants={staggerContainer}
               initial="initial"
@@ -408,7 +408,7 @@ function App() {
               whileInView={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 1 }}
               viewport={{ once: true }}
-              className="flex flex-col items-center md:items-end space-y-10"
+              className="flex flex-col items-center md:items-end space-y-6 md:space-y-10"
             >
               <div className="px-6 py-3 border border-white/10 rounded-full flex items-center gap-4 bg-white/[0.02]">
                 <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]" />
