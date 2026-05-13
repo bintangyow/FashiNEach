@@ -1,16 +1,84 @@
-# React + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# ⛩️ FashiNEach Minimalist Fashion Landing Page
 
-Currently, two official plugins are available:
+### Minimalist Fashion x Spirit Dust Repository
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
 
-## React Compiler
+</div>
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 📖 Deskripsi
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**FashiNEach** adalah sebuah *minimalist fashion landing page* yang menggabungkan estetika teknologi modern dengan gaya ikonik dari anime **Bleach**. Proyek ini dirancang untuk memberikan pengalaman *editorial fashion* yang bersih, mentah, dan penuh jiwa melalui animasi presisi tinggi dan tata letak yang asimetris namun terkendali.
+
+---
+
+## ✨ Fitur Utama
+
+- **Cinematic Hero Section**: Latar belakang video imersif dengan efek partikel "Soul" yang merespons pergerakan kursor.
+- **Interactive Product Orbit**: Galeri katalog produk yang melayang secara artistik dan responsif (Archive Section).
+- **Soul Manifesto**: Narasi brand yang elegan dengan tipografi campuran *high-fashion* (Bodoni Moda & Tenor Sans).
+- **Full Page Snap Scrolling**: Sistem navigasi yang mengunci setiap section secara presisi untuk pengalaman "Locked-In".
+- **Professional Animations**: Koreografi animasi *entry* yang halus menggunakan *Intersection Observer* dan *Framer Motion*.
+- **Mobile First Optimization**: Tata letak yang dirombak total untuk perangkat mobile guna menjaga kemewahan visual di layar kecil.
+
+---
+
+## 🚀 Panduan Penggunaan
+
+Ikuti langkah-langkah di bawah ini untuk menjalankan proyek secara lokal:
+
+### 1. Persiapan Proyek
+- **Clone Repositori**: `git clone https://github.com/USERNAME-KAMU/FashiNEach.git`
+- **Masuk ke Direktori**: `cd FashiNEach`
+- **Instalasi Dependensi**: `npm install`
+
+### 2. Menjalankan Mode Pengembangan
+Untuk melihat tampilan website di komputermu:
+- Jalankan perintah: `npm run dev`
+- Buka browser dan akses link yang muncul (biasanya `http://localhost:5173`).
+- Setiap perubahan kode akan langsung terlihat secara *real-time* (Hot Module Replacement).
+
+### 3. Kustomisasi Konten
+Kamu bisa mengubah detail produk dan narasi di dalam file utama:
+1. **Buka File**: `src/App.jsx`.
+2. **Cari Teks/Gambar**: 
+   - Ubah isi array `collection` untuk mengganti gambar produk.
+   - Ubah teks di dalam section `Soul` untuk mengganti manifesto brand.
+3. **Simpan & Cek**: Tekan **Ctrl + S** dan lihat hasilnya di browser.
+
+### 4. Struktur Aset
+- **Video Hero**: Simpan file video kamu di `public/ichigo.mp4`.
+- **Gambar Produk**: Simpan di folder `public/` dengan nama seperti `BX1 (1).png`.
+- **GIF Soul**: Simpan koleksi GIF di `public/assets/` dengan format penamaan `bleach gif (1).gif`.
+
+---
+
+## 📂 Struktur File
+
+```
+├── public/               # Aset Statis (Video, Gambar, Icons)
+├── src/
+│   ├── App.jsx           # Logika Utama, Komponen, & Animasi
+│   ├── index.css         # Konfigurasi Tailwind & Global Styles
+│   └── main.jsx          # Entry Point React
+├── package.json          # Dependensi & Scripts
+└── README.md             # Dokumentasi Panduan
+```
+
+---
+
+## ⛩️ Join the Society
+Jika ada kendala dalam instalasi atau ingin berkolaborasi, silakan hubungi tim pengembang.
+
+<div align="center">
+
+*Release The Soul. Bleach The System.*
+
+</div>
