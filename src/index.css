@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-syne: "Syne", sans-serif;
+  --font-syncopate: "Syncopate", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+  --font-bodoni: "Bodoni Moda", serif;
+  --font-tenor: "Tenor Sans", sans-serif;
+}
+
+:root {
+  font-family: var(--font-inter);
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #000;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-syne { font-family: var(--font-syne); }
+.font-syncopate { font-family: var(--font-syncopate); }
+.font-space { font-family: var(--font-space); }
+.font-bodoni { font-family: var(--font-bodoni); }
+.font-tenor { font-family: var(--font-tenor); }
+
+h1, h2, h3, h4, .font-syne {
+  font-family: var(--font-syne);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
