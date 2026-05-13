@@ -503,8 +503,10 @@ function OrbitItem({ item, index, total, spread, globalRotation, setIsPaused }) 
 }
 
 function NavItem({ item, isActive, isHoveredByParent, setHoveredSection, hasAnyHover }) {
-  // Only show pill if this item is hovered, OR if no item is hovered and this is the active section
-  const shouldShowPill = isHoveredByParent || (!hasAnyHover && isActive);
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  // On mobile, show pill if hovered OR if active section (and nothing is hovered).
+  // On desktop, ONLY show pill if hovered.
+  const shouldShowPill = isHoveredByParent || (!hasAnyHover && isActive && isMobile);
 
   return (
     <a
