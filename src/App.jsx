@@ -407,7 +407,7 @@ function App() {
       </section>
 
       {/* REFINED FOOTER */}
-      <footer ref={footerRef} className="bg-black text-white pt-16 md:pt-24 pb-8 md:pb-12 border-t border-white/5 overflow-hidden snap-end md:snap-start">
+      <footer ref={footerRef} className="bg-black text-white pt-16 md:pt-24 pb-24 md:pb-12 border-t border-white/5 overflow-hidden snap-end md:snap-start">
         <div className={`${horizontalPadding} w-full`}>
           <div className="grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-end">
             <motion.div
