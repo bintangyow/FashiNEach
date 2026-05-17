@@ -1,7 +1,6 @@
 import { motion, useScroll, useTransform, useSpring, useMotionValue, useAnimationFrame, useInView } from "motion/react";
 import { useRef, useEffect, useState } from "react";
 
-// Professional Animation Variants
 const fadeInUp = {
   initial: { opacity: 0, y: 40, filter: "blur(10px)", scale: 0.98 },
   whileInView: { opacity: 1, y: 0, filter: "blur(0px)", scale: 1 },
