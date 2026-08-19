@@ -203,12 +203,12 @@ function App() {
   const horizontalPadding = "px-6 md:px-16";
 
   return (
-    <div className="relative h-screen w-full overflow-x-hidden overflow-y-auto bg-black text-white selection:bg-white selection:text-black font-inter max-w-[100vw] overscroll-none snap-y snap-proximity scroll-smooth">
+    <div className="relative min-h-screen w-full bg-black text-white selection:bg-white selection:text-black font-inter max-w-[100vw] scroll-smooth md:h-screen md:overflow-x-hidden md:overflow-y-auto md:snap-y md:snap-proximity">
       <div className="bg-noise" />
       <div className="soul-spotlight" />
 
       {/* HERO SECTION */}
-      <section id="home" ref={homeRef} className="relative h-screen w-full overflow-hidden bg-black snap-start">
+      <section id="home" ref={homeRef} className="relative h-screen w-full overflow-hidden bg-black md:snap-start">
         <SoulParticles />
         <motion.div
           initial={{ opacity: 0, scale: 1.2 }}
@@ -311,7 +311,7 @@ function App() {
       </section>
 
       {/* SOUL SECTION */}
-      <section id="soul" ref={soulRef} className="relative min-h-[85vh] md:h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex flex-col items-center justify-start md:justify-center max-w-full snap-start pt-16 md:pt-0 pb-12 md:pb-0">
+      <section id="soul" ref={soulRef} className="relative py-16 md:py-0 md:h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex flex-col items-center justify-center max-w-full md:snap-start">
         <div className="relative z-10 w-full flex flex-col md:grid md:grid-cols-[0.8fr_1.2fr] gap-12 md:gap-10 items-center">
           <motion.div
             variants={staggerContainer}
@@ -354,7 +354,7 @@ function App() {
         </div>
       </section>
 
-      <section id="archive" ref={orbitContainerRef} className="relative h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex items-center justify-center max-w-full snap-start pb-24 md:pb-0">
+      <section id="archive" ref={orbitContainerRef} className="relative py-16 md:py-0 md:h-screen bg-black text-white overflow-hidden border-t border-white/5 px-6 md:px-16 flex items-center justify-center max-w-full md:snap-start">
         <div className="relative z-10 w-full flex flex-col md:grid md:grid-cols-12 items-center gap-4 md:gap-4">
 
           <div className="w-full md:col-span-7 relative flex items-center justify-center md:justify-start md:pl-20">
@@ -406,7 +406,7 @@ function App() {
       </section>
 
       {/* REFINED FOOTER */}
-      <footer ref={footerRef} className="bg-black text-white pt-16 md:pt-24 pb-24 md:pb-12 border-t border-white/5 overflow-hidden snap-end md:snap-start">
+      <footer ref={footerRef} className="bg-black text-white pt-16 md:pt-24 pb-24 md:pb-12 border-t border-white/5 overflow-hidden md:snap-end md:snap-start">
         <div className={`${horizontalPadding} w-full`}>
           <div className="grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-end">
             <motion.div

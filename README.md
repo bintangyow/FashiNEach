@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⛩️ FashiNEach Minimalist Fashion Landing Page
+# FashiNEach Minimalist Fashion Landing Page
 
 ### Minimalist Fashion x Spirit Dust Repository
 
@@ -13,13 +13,13 @@
 
 ---
 
-## 📖 Deskripsi
+## Deskripsi
 
 **FashiNEach** adalah sebuah *minimalist fashion landing page* yang menggabungkan estetika teknologi modern dengan gaya ikonik dari anime **Bleach**. Proyek ini dirancang untuk memberikan pengalaman *editorial fashion* yang bersih, mentah, dan penuh jiwa melalui animasi presisi tinggi dan tata letak yang asimetris namun terkendali.
 
 ---
 
-## ✨ Fitur Utama
+## Fitur Utama
 
 - **Cinematic Hero Section**: Latar belakang video imersif dengan efek partikel "Soul" yang merespons pergerakan kursor.
 - **Interactive Product Orbit**: Galeri katalog produk yang melayang secara artistik dan responsif (Archive Section).
@@ -30,7 +30,7 @@
 
 ---
 
-## 🎨 Kredit & Aset
+## Kredit & Aset
 
 Project ini menggunakan berbagai aset visual sebagai bentuk apresiasi terhadap karya aslinya:
 - **Inspirasi Gaya**: Karakter dan kostum dari anime **Bleach** (Karya Tite Kubo / Studio Pierrot).
@@ -43,7 +43,7 @@ Project ini menggunakan berbagai aset visual sebagai bentuk apresiasi terhadap k
 
 ---
 
-## 🚀 Panduan Penggunaan
+## Panduan Penggunaan
 
 Ikuti langkah-langkah di bawah ini untuk menjalankan proyek secara lokal:
 
@@ -73,7 +73,7 @@ Kamu bisa mengubah detail produk dan narasi di dalam file utama:
 
 ---
 
-## 📂 Struktur File
+## Struktur File
 
 ```
 ├── public/               # Aset Statis (Video, Gambar, Icons)
@@ -86,6 +86,8 @@ Kamu bisa mengubah detail produk dan narasi di dalam file utama:
 ```
 
 ---
+
+<div align="center">
 
 *Release The Soul. Bleach The System.*
 
