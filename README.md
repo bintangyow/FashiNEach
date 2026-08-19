@@ -21,12 +21,10 @@
 
 ## Fitur Utama
 
-- **Cinematic Hero Section**: Latar belakang video imersif dengan efek partikel "Soul" yang merespons pergerakan kursor.
-- **Interactive Product Orbit**: Galeri katalog produk yang melayang secara artistik dan responsif (Archive Section).
-- **Soul Manifesto**: Narasi brand yang elegan dengan tipografi campuran *high-fashion* (Bodoni Moda & Tenor Sans).
-- **Full Page Snap Scrolling**: Sistem navigasi yang mengunci setiap section secara presisi untuk pengalaman "Locked-In".
-- **Professional Animations**: Koreografi animasi *entry* yang halus menggunakan *Intersection Observer* dan *Framer Motion*.
-- **Mobile First Optimization**: Tata letak yang dirombak total untuk perangkat mobile guna menjaga kemewahan visual di layar kecil.
+- **Hero Video & Efek Interaktif**: Tampilan pembuka video sinematik dengan partikel interaktif yang merespons kursor.
+- **Katalog Produk (Orbit Gallery)**: Showcase produk yang melayang secara interaktif untuk memamerkan koleksi pakaian.
+- **Manifesto Brand**: Halaman narasi manifesto brand dengan tipografi elegan khas brand fashion.
+- **Responsif Mobile & Desktop**: Tampilan yang dioptimalkan agar nyaman diakses baik di PC maupun di HP.
 
 ---
 
