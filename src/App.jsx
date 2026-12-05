@@ -156,11 +156,11 @@ function App() {
   ];
 
   const collection = [
-    { img: "/BX1 (1).png", id: "BX-001", title: "REAPER", desc: "RAW DENIM" },
-    { img: "/BX1 (2).png", id: "BX-002", title: "HOLLOW", desc: "TECH-WEAR" },
-    { img: "/BX1 (3).png", id: "BX-003", title: "BANKAI", desc: "SILHOUETTE" },
-    { img: "/BX1 (4).png", id: "BX-004", title: "SPIRIT", desc: "MINIMALIST" },
-    { img: "/BX1 (5).png", id: "BX-005", title: "GHOST", desc: "DISTRESSED" },
+    { img: "/BX1 (1).webp", id: "BX-001", title: "REAPER", desc: "RAW DENIM" },
+    { img: "/BX1 (2).webp", id: "BX-002", title: "HOLLOW", desc: "TECH-WEAR" },
+    { img: "/BX1 (3).webp", id: "BX-003", title: "BANKAI", desc: "SILHOUETTE" },
+    { img: "/BX1 (4).webp", id: "BX-004", title: "SPIRIT", desc: "MINIMALIST" },
+    { img: "/BX1 (5).webp", id: "BX-005", title: "GHOST", desc: "DISTRESSED" },
   ];
 
   const socialLinks = [
@@ -345,7 +345,7 @@ function App() {
                     <div className="w-1 md:w-1.5 md:h-1.5 bg-red-600 rounded-full animate-pulse" />
                     <span className="text-[7px] md:text-[10px] font-mono opacity-60 uppercase tracking-widest">FEED_0{num}</span>
                   </div>
-                  <img src={`/assets/bleach gif (${num}).gif`} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-all duration-1000" alt="" />
+                  <img src={`/assets/bleach gif (${num}).webp`} loading="lazy" className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-all duration-1000" alt="" />
                   <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.15)_50%),linear-gradient(90deg,rgba(255,0,0,0.02),rgba(0,255,0,0.01),rgba(0,0,255,0.02))] bg-[length:100%_2px,3px_100%] opacity-20" />
                 </motion.div>
               ))}
